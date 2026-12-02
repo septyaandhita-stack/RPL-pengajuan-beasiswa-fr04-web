@@ -125,7 +125,7 @@ body {
 }
 
 /* ==========================================================================
-   3. Top Navigation Bar (3-Zone Header)
+   3. Top Navigation Bar
    ========================================================================== */
 .topbar {
   background-color: var(--color-bg-surface);
@@ -155,7 +155,9 @@ body {
 .topnav {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
   gap: var(--space-6);
+  flex-wrap: nowrap;
 }
 
 .nav-link {
@@ -174,12 +176,6 @@ body {
 .nav-link:hover {
   color: var(--color-accent);
   border-bottom-color: var(--color-accent-border);
-}
-
-.topbar-actions {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -843,26 +839,10 @@ a:focus-visible {
   margin: 0 auto;
   padding: var(--space-5) var(--space-6);
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-3);
+  justify-content: flex-start;
   font-size: 0.8125rem;
   color: var(--color-text-muted);
-}
-
-.footer-sep {
-  display: none;
-}
-
-.footer-link {
-  color: var(--color-accent);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.footer-link:hover {
-  text-decoration: underline;
 }
 
 @media (max-width: 960px) {
@@ -872,7 +852,8 @@ a:focus-visible {
   }
 
   .topnav {
-    display: none;
+    gap: var(--space-4);
+    overflow-x: auto;
   }
 
   .page-shell {
