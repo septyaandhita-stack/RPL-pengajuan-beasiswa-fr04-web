@@ -1,0 +1,46 @@
+name: CI Pipeline FR-04 Beasiswa
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - develop
+  pull_request:
+    branches:
+      - main
+      - master
+      - develop
+
+jobs:
+  verify:
+    name: Lint, Unit Test, and Build
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Install dependencies (if lockfile or deps exist)
+        run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          elif grep -q '"dependencies"\|"devDependencies"' package.json; then
+            npm install
+          else
+            echo "Pure JS/HTML/CSS project without external npm dependencies."
+          fi
+
+      - name: Run Lint
+        run: npm run lint
+
+      - name: Run Unit Tests
+        run: npm test
+
+      - name: Run Build
+        run: npm run build

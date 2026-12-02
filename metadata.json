@@ -1,0 +1,6 @@
+{
+  "name": "Portal Pengajuan Beasiswa FR-04",
+  "description": "Aplikasi web pure HTML, CSS, dan JavaScript dengan arsitektur berlapis untuk fitur FR-04 (Kirim Pengajuan Beasiswa) secara in-memory tanpa backend.",
+  "requestFramePermissions": [],
+  "majorCapabilities": []
+}

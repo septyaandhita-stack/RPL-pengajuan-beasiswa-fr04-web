@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portal Pengajuan Beasiswa FR-04</title>
+    <meta
+      name="description"
+      content="Aplikasi web pengajuan beasiswa untuk fitur FR-04 (Kirim Pengajuan Beasiswa) dengan pemeriksaan kelayakan otomatis."
+    />
+    <meta property="og:title" content="Portal Pengajuan Beasiswa FR-04" />
+    <meta
+      property="og:description"
+      content="Portal pengajuan beasiswa mahasiswa untuk mengirim permohonan dan memantau status pengajuan."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="stylesheet" href="./src/ui/style.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-inner">
+        <a href="#top" class="brand">Portal Beasiswa Akademik</a>
+        <nav class="topnav" aria-label="Navigasi Utama">
+          <a href="#profil-mahasiswa" class="nav-link">Profil Mahasiswa</a>
+          <a href="#form-pengajuan" class="nav-link">Form Pengajuan</a>
+          <a href="#daftar-pengajuan" class="nav-link">Daftar Pengajuan</a>
+        </nav>
+        <div class="topbar-actions">
+          <a
+            href="./beasiswa-fr04-java.zip"
+            download="beasiswa-fr04-java.zip"
+            id="btn-download-zip"
+            class="btn btn-primary"
+          >
+            Unduh Proyek (.zip)
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="page-shell">
+      <section class="page-intro" aria-labelledby="page-title">
+        <div class="intro-copy">
+          <p class="intro-kicker">Layanan Kemahasiswaan · Modul FR-04 · Pengajuan Beasiswa</p>
+          <h1 id="page-title" class="page-title">Kirim Pengajuan Beasiswa</h1>
+          <p class="page-subtitle">
+            Pilih program beasiswa yang sesuai, lengkapi data dan alasan pengajuan, lalu kirim.
+            Sistem akan memeriksa kelayakan Anda berdasarkan IPK dan persyaratan program, dan
+            pengajuan yang berhasil berstatus "Diproses" sampai ditinjau tim verifikasi.
+          </p>
+        </div>
+        <div class="intro-metrics" aria-label="Ringkasan Sesi">
+          <div class="metric-item">
+            <span class="metric-label">Program Terbuka</span>
+            <strong id="stat-program-terbuka" class="metric-value tabular-nums">0</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-label">Total Kuota Tersisa</span>
+            <strong id="stat-total-kuota" class="metric-value tabular-nums">0</strong>
+          </div>
+          <div class="metric-divider" aria-hidden="true"></div>
+          <div class="metric-item">
+            <span class="metric-label">Pengajuan Masuk</span>
+            <strong id="stat-total-pengajuan" class="metric-value tabular-nums">0</strong>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace-grid">
+        <div class="workspace-col">
+          <section id="profil-mahasiswa" class="panel profile-panel" aria-labelledby="heading-profil">
+            <div class="panel-header">
+              <div>
+                <h2 id="heading-profil" class="panel-title">Profil Mahasiswa Pemohon</h2>
+                <p class="panel-desc">Data akademik aktif yang dievaluasi saat pengajuan dikirim.</p>
+              </div>
+              <button type="button" id="btn-toggle-edit-mahasiswa" class="btn btn-ghost">
+                Ubah Data
+              </button>
+            </div>
+
+            <dl id="profil-readonly" class="profile-grid">
+              <div class="profile-field">
+                <dt>Nama Lengkap</dt>
+                <dd id="info-nama">-</dd>
+              </div>
+              <div class="profile-field">
+                <dt>NIM</dt>
+                <dd id="info-nim" class="mono tabular-nums">-</dd>
+              </div>
+              <div class="profile-field">
+                <dt>IPK Terakhir</dt>
+                <dd id="info-ipk" class="mono tabular-nums">-</dd>
+              </div>
+              <div class="profile-field">
+                <dt>Program Studi</dt>
+                <dd id="info-prodi">-</dd>
+              </div>
+              <div class="profile-field">
+                <dt>Semester</dt>
+                <dd id="info-semester" class="tabular-nums">-</dd>
+              </div>
+            </dl>
+
+            <form id="form-edit-mahasiswa" class="edit-mahasiswa-form is-hidden" novalidate>
+              <div class="form-row-two">
+                <div class="field-group">
+                  <label for="edit-nim">NIM</label>
+                  <input id="edit-nim" name="nim" type="text" placeholder="Contoh: 230101045" />
+                </div>
+                <div class="field-group">
+                  <label for="edit-nama">Nama Lengkap</label>
+                  <input id="edit-nama" name="nama" type="text" placeholder="Nama mahasiswa" />
+                </div>
+              </div>
+              <div class="form-row-three">
+                <div class="field-group">
+                  <label for="edit-prodi">Program Studi</label>
+                  <input id="edit-prodi" name="prodi" type="text" />
+                </div>
+                <div class="field-group">
+                  <label for="edit-semester">Semester</label>
+                  <input id="edit-semester" name="semester" type="number" min="1" max="14" />
+                </div>
+                <div class="field-group">
+                  <label for="edit-ipk">IPK (0.00 - 4.00)</label>
+                  <input id="edit-ipk" name="ipk" type="number" step="0.01" min="0" max="4" />
+                </div>
+              </div>
+              <div class="inline-actions">
+                <button type="submit" class="btn btn-secondary">Simpan Profil</button>
+                <button type="button" id="btn-batal-edit-mahasiswa" class="btn btn-ghost">
+                  Batal
+                </button>
+              </div>
+            </form>
+          </section>
+
+          <section class="panel" aria-labelledby="heading-katalog">
+            <div class="panel-header">
+              <div>
+                <h2 id="heading-katalog" class="panel-title">Program Beasiswa</h2>
+                <p class="panel-desc">Klik salah satu program untuk memilihnya di formulir pengajuan.</p>
+              </div>
+            </div>
+            <div id="daftar-beasiswa" class="scholarship-list" role="listbox" aria-label="Daftar Program Beasiswa"></div>
+          </section>
+        </div>
+
+        <section id="form-pengajuan" class="panel form-panel" aria-labelledby="heading-form">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-form" class="panel-title">Formulir Pengajuan Beasiswa</h2>
+              <p class="panel-desc">
+                Validasi kelengkapan data dan syarat kelayakan diproses oleh
+                <span class="mono">PengajuanService.ajukanBeasiswa()</span>.
+              </p>
+            </div>
+          </div>
+
+          <div id="ringkasan-beasiswa" class="selection-summary" aria-live="polite"></div>
+
+          <form id="pengajuan-form" class="submission-form" novalidate>
+            <div class="field-group">
+              <label for="select-beasiswa">Program Beasiswa Pilihan</label>
+              <select id="select-beasiswa" name="beasiswaId"></select>
+            </div>
+
+            <div class="field-group">
+              <div class="label-row">
+                <label for="input-alasan">Alasan Pengajuan Beasiswa</label>
+                <span id="alasan-counter" class="helper-meta tabular-nums">0 karakter</span>
+              </div>
+              <textarea
+                id="input-alasan"
+                name="alasan"
+                rows="5"
+                placeholder="Jelaskan prestasi akademik, kontribusi organisasi, atau kebutuhan dukungan pendanaan studi Anda..."
+              ></textarea>
+              <p class="field-hint">
+                Wajib diisi dengan keterangan yang jelas dan bukan sekadar spasi kosong.
+              </p>
+            </div>
+
+            <div class="field-group">
+              <label for="input-penghasilan">
+                Penghasilan Orang Tua / Bulan (Rp)
+                <span class="optional-tag">(Opsional)</span>
+              </label>
+              <input
+                id="input-penghasilan"
+                name="penghasilanOrangTua"
+                type="number"
+                min="0"
+                step="50000"
+                placeholder="Contoh: 3500000 (kosongkan jika tidak diisi)"
+              />
+              <p class="field-hint">
+                Data pendukung (SRS Jobsheet 11): boleh dikosongkan atau diisi 0 tanpa menghambat
+                pengajuan umum, tidak boleh negatif.
+              </p>
+            </div>
+
+            <div class="checkbox-row">
+              <input id="checkbox-data-lengkap" name="dataLengkap" type="checkbox" />
+              <label for="checkbox-data-lengkap">
+                Saya menyatakan seluruh data identitas, nilai IPK, dan dokumen pendukung pengajuan
+                sudah lengkap serta dapat dipertanggungjawabkan.
+              </label>
+            </div>
+
+            <div id="feedback-box" class="feedback-box is-hidden" role="status" aria-live="polite"></div>
+
+            <div class="form-actions">
+              <button type="submit" id="btn-submit-pengajuan" class="btn btn-primary">
+                Kirim Pengajuan Beasiswa
+              </button>
+              <button type="button" id="btn-reset-form" class="btn btn-secondary">
+                Reset Form
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+
+      <section id="daftar-pengajuan" class="panel table-panel" aria-labelledby="heading-riwayat">
+        <div class="panel-header table-header">
+          <div>
+            <h2 id="heading-riwayat" class="panel-title">Daftar Pengajuan Beasiswa</h2>
+            <p class="panel-desc">
+              Seluruh pengajuan yang lolos validasi akan tercatat pada daftar ini dengan status awal
+              <span class="mono">Diproses</span>.
+            </p>
+          </div>
+
+          <div class="table-toolbar">
+            <div class="search-wrap">
+              <label for="search-pengajuan" class="sr-only">Cari pengajuan</label>
+              <input
+                id="search-pengajuan"
+                type="search"
+                placeholder="Cari NIM, nama, atau program..."
+              />
+            </div>
+            <button type="button" id="btn-clear-repo" class="btn btn-ghost">
+              Kosongkan Daftar
+            </button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th scope="col">ID Pengajuan</th>
+                <th scope="col">Mahasiswa</th>
+                <th scope="col" class="num-col">IPK</th>
+                <th scope="col">Program Beasiswa</th>
+                <th scope="col" class="num-col">Penghasilan Ortu</th>
+                <th scope="col">Alasan Pengajuan</th>
+                <th scope="col">Waktu Kirim</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+            <tbody id="tabel-pengajuan-body"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="empty-state">
+          <p class="empty-title">Belum ada pengajuan beasiswa yang dikirim</p>
+          <p class="empty-desc">
+            Isi formulir pengajuan di atas dan tekan tombol Kirim Pengajuan Beasiswa untuk melihat
+            daftar pengajuan Anda pada tabel ini.
+          </p>
+          <button type="button" id="btn-focus-form" class="btn btn-secondary">
+            Isi Pengajuan Pertama
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <span>Sistem Pengajuan Beasiswa · Implementasi FR-04 Pure HTML, CSS &amp; JavaScript</span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <a href="./beasiswa-fr04-java.zip" download="beasiswa-fr04-java.zip" class="footer-link">
+          Unduh Paket Proyek (beasiswa-fr04-java.zip)
+        </a>
+      </div>
+    </footer>
+
+    <script type="module" src="./src/ui/app.js"></script>
+  </body>
+</html>
