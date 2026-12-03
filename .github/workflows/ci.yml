@@ -26,15 +26,8 @@ jobs:
         with:
           node-version: "22"
 
-      - name: Install dependencies (if lockfile or deps exist)
-        run: |
-          if [ -f package-lock.json ]; then
-            npm ci
-          elif grep -q '"dependencies"\|"devDependencies"' package.json; then
-            npm install
-          else
-            echo "Pure JS/HTML/CSS project without external npm dependencies."
-          fi
+      - name: Install dependencies
+        run: npm install --legacy-peer-deps
 
       - name: Run Lint
         run: npm run lint
