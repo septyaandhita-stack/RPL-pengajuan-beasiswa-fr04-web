@@ -17,43 +17,73 @@
     <link rel="stylesheet" href="./src/ui/style.css" />
   </head>
   <body>
+    <div class="bg-orbs" aria-hidden="true">
+      <div class="bg-orb bg-orb--blue-1"></div>
+      <div class="bg-orb bg-orb--orange"></div>
+      <div class="bg-orb bg-orb--blue-2"></div>
+    </div>
+
     <header class="topbar">
       <div class="topbar-inner">
-        <a href="#top" class="brand">Portal Beasiswa Akademik</a>
-        <nav class="topnav" aria-label="Navigasi Utama">
-          <a href="#profil-mahasiswa" class="nav-link">Profil Mahasiswa</a>
-          <a href="#form-pengajuan" class="nav-link">Form Pengajuan</a>
-          <a href="#daftar-pengajuan" class="nav-link">Daftar Pengajuan</a>
-        </nav>
+        <a href="#top" class="brand">
+          <span class="brand-logo-wrap">
+            <img
+              src="/src/assets/images/portal_beasiswa_logo_1796297509414.jpg"
+              alt="Logo Portal Beasiswa Akademik"
+              class="brand-logo"
+              referrerpolicy="no-referrer"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+            />
+            <svg
+              class="brand-logo-fallback"
+              viewBox="0 0 32 32"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path d="M16 4L4 9.5L16 15L28 9.5L16 4Z" fill="#16397f" />
+              <circle cx="16" cy="21" r="7" stroke="#1f4fb2" stroke-width="2" />
+              <path d="M9 23C14 23 20 19 25 14" stroke="#e8892b" stroke-width="2.2" stroke-linecap="round" />
+            </svg>
+          </span>
+          <span class="brand-title">Portal Beasiswa Akademik</span>
+        </a>
+        <div class="header-right">
+          <nav class="topnav" aria-label="Navigasi Utama">
+            <a href="#profil-mahasiswa" class="nav-link">Profil Mahasiswa</a>
+            <a href="#form-pengajuan" class="nav-link">Form Pengajuan</a>
+            <a href="#daftar-pengajuan" class="nav-link">Daftar Pengajuan</a>
+          </nav>
+          <div class="intro-metrics" aria-label="Ringkasan Sesi">
+            <div class="metric-chip">
+              <span class="metric-label">Program Terbuka</span>
+              <strong id="stat-program-terbuka" class="metric-value tabular-nums">0</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Total Kuota Tersisa</span>
+              <strong id="stat-total-kuota" class="metric-value tabular-nums">0</strong>
+            </div>
+            <div class="metric-chip">
+              <span class="metric-label">Pengajuan Masuk</span>
+              <strong id="stat-total-pengajuan" class="metric-value tabular-nums">0</strong>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
     <main id="top" class="page-shell">
       <section class="page-intro" aria-labelledby="page-title">
         <div class="intro-copy">
-          <p class="intro-kicker">Layanan Kemahasiswaan · Modul FR-04 · Pengajuan Beasiswa</p>
+          <p class="intro-kicker">
+            <span class="kicker-accent" aria-hidden="true"></span>
+            Layanan Kemahasiswaan · Modul FR-04 · Pengajuan Beasiswa
+          </p>
           <h1 id="page-title" class="page-title">Kirim Pengajuan Beasiswa</h1>
           <p class="page-subtitle">
             Pilih program beasiswa yang sesuai, lengkapi data dan alasan pengajuan, lalu kirim.
             Sistem akan memeriksa kelayakan Anda berdasarkan IPK dan persyaratan program, dan
             pengajuan yang berhasil berstatus "Diproses" sampai ditinjau tim verifikasi.
           </p>
-        </div>
-        <div class="intro-metrics" aria-label="Ringkasan Sesi">
-          <div class="metric-item">
-            <span class="metric-label">Program Terbuka</span>
-            <strong id="stat-program-terbuka" class="metric-value tabular-nums">0</strong>
-          </div>
-          <div class="metric-divider" aria-hidden="true"></div>
-          <div class="metric-item">
-            <span class="metric-label">Total Kuota Tersisa</span>
-            <strong id="stat-total-kuota" class="metric-value tabular-nums">0</strong>
-          </div>
-          <div class="metric-divider" aria-hidden="true"></div>
-          <div class="metric-item">
-            <span class="metric-label">Pengajuan Masuk</span>
-            <strong id="stat-total-pengajuan" class="metric-value tabular-nums">0</strong>
-          </div>
         </div>
       </section>
 
