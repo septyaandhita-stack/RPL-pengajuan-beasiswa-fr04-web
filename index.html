@@ -88,85 +88,83 @@
       </section>
 
       <div class="workspace-grid">
-        <div class="workspace-col">
-          <section id="profil-mahasiswa" class="panel profile-panel" aria-labelledby="heading-profil">
-            <div class="panel-header">
-              <div>
-                <h2 id="heading-profil" class="panel-title">Profil Mahasiswa Pemohon</h2>
-                <p class="panel-desc">Data akademik aktif yang dievaluasi saat pengajuan dikirim.</p>
+        <section id="profil-mahasiswa" class="panel profile-panel" aria-labelledby="heading-profil">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-profil" class="panel-title">Profil Mahasiswa Pemohon</h2>
+              <p class="panel-desc">Data akademik aktif yang dievaluasi saat pengajuan dikirim.</p>
+            </div>
+            <button type="button" id="btn-toggle-edit-mahasiswa" class="btn btn-ghost">
+              Ubah Data
+            </button>
+          </div>
+
+          <dl id="profil-readonly" class="profile-grid">
+            <div class="profile-field">
+              <dt>Nama Lengkap</dt>
+              <dd id="info-nama">-</dd>
+            </div>
+            <div class="profile-field">
+              <dt>NIM</dt>
+              <dd id="info-nim" class="mono tabular-nums">-</dd>
+            </div>
+            <div class="profile-field">
+              <dt>IPK Terakhir</dt>
+              <dd id="info-ipk" class="mono tabular-nums">-</dd>
+            </div>
+            <div class="profile-field">
+              <dt>Program Studi</dt>
+              <dd id="info-prodi">-</dd>
+            </div>
+            <div class="profile-field">
+              <dt>Semester</dt>
+              <dd id="info-semester" class="tabular-nums">-</dd>
+            </div>
+          </dl>
+
+          <form id="form-edit-mahasiswa" class="edit-mahasiswa-form is-hidden" novalidate>
+            <div class="form-row-two">
+              <div class="field-group">
+                <label for="edit-nim">NIM</label>
+                <input id="edit-nim" name="nim" type="text" placeholder="Contoh: 230101045" />
               </div>
-              <button type="button" id="btn-toggle-edit-mahasiswa" class="btn btn-ghost">
-                Ubah Data
+              <div class="field-group">
+                <label for="edit-nama">Nama Lengkap</label>
+                <input id="edit-nama" name="nama" type="text" placeholder="Nama mahasiswa" />
+              </div>
+            </div>
+            <div class="form-row-three">
+              <div class="field-group">
+                <label for="edit-prodi">Program Studi</label>
+                <input id="edit-prodi" name="prodi" type="text" />
+              </div>
+              <div class="field-group">
+                <label for="edit-semester">Semester</label>
+                <input id="edit-semester" name="semester" type="number" min="1" max="14" />
+              </div>
+              <div class="field-group">
+                <label for="edit-ipk">IPK (0.00 - 4.00)</label>
+                <input id="edit-ipk" name="ipk" type="number" step="0.01" min="0" max="4" />
+              </div>
+            </div>
+            <div class="inline-actions">
+              <button type="submit" class="btn btn-secondary">Simpan Profil</button>
+              <button type="button" id="btn-batal-edit-mahasiswa" class="btn btn-ghost">
+                Batal
               </button>
             </div>
+          </form>
+        </section>
 
-            <dl id="profil-readonly" class="profile-grid">
-              <div class="profile-field">
-                <dt>Nama Lengkap</dt>
-                <dd id="info-nama">-</dd>
-              </div>
-              <div class="profile-field">
-                <dt>NIM</dt>
-                <dd id="info-nim" class="mono tabular-nums">-</dd>
-              </div>
-              <div class="profile-field">
-                <dt>IPK Terakhir</dt>
-                <dd id="info-ipk" class="mono tabular-nums">-</dd>
-              </div>
-              <div class="profile-field">
-                <dt>Program Studi</dt>
-                <dd id="info-prodi">-</dd>
-              </div>
-              <div class="profile-field">
-                <dt>Semester</dt>
-                <dd id="info-semester" class="tabular-nums">-</dd>
-              </div>
-            </dl>
-
-            <form id="form-edit-mahasiswa" class="edit-mahasiswa-form is-hidden" novalidate>
-              <div class="form-row-two">
-                <div class="field-group">
-                  <label for="edit-nim">NIM</label>
-                  <input id="edit-nim" name="nim" type="text" placeholder="Contoh: 230101045" />
-                </div>
-                <div class="field-group">
-                  <label for="edit-nama">Nama Lengkap</label>
-                  <input id="edit-nama" name="nama" type="text" placeholder="Nama mahasiswa" />
-                </div>
-              </div>
-              <div class="form-row-three">
-                <div class="field-group">
-                  <label for="edit-prodi">Program Studi</label>
-                  <input id="edit-prodi" name="prodi" type="text" />
-                </div>
-                <div class="field-group">
-                  <label for="edit-semester">Semester</label>
-                  <input id="edit-semester" name="semester" type="number" min="1" max="14" />
-                </div>
-                <div class="field-group">
-                  <label for="edit-ipk">IPK (0.00 - 4.00)</label>
-                  <input id="edit-ipk" name="ipk" type="number" step="0.01" min="0" max="4" />
-                </div>
-              </div>
-              <div class="inline-actions">
-                <button type="submit" class="btn btn-secondary">Simpan Profil</button>
-                <button type="button" id="btn-batal-edit-mahasiswa" class="btn btn-ghost">
-                  Batal
-                </button>
-              </div>
-            </form>
-          </section>
-
-          <section class="panel" aria-labelledby="heading-katalog">
-            <div class="panel-header">
-              <div>
-                <h2 id="heading-katalog" class="panel-title">Program Beasiswa</h2>
-                <p class="panel-desc">Klik salah satu program untuk memilihnya di formulir pengajuan.</p>
-              </div>
+        <section class="panel scholarship-panel" aria-labelledby="heading-katalog">
+          <div class="panel-header">
+            <div>
+              <h2 id="heading-katalog" class="panel-title">Program Beasiswa</h2>
+              <p class="panel-desc">Klik salah satu program untuk memilihnya di formulir pengajuan.</p>
             </div>
-            <div id="daftar-beasiswa" class="scholarship-list" role="listbox" aria-label="Daftar Program Beasiswa"></div>
-          </section>
-        </div>
+          </div>
+          <div id="daftar-beasiswa" class="scholarship-list" role="listbox" aria-label="Daftar Program Beasiswa"></div>
+        </section>
 
         <section id="form-pengajuan" class="panel form-panel" aria-labelledby="heading-form">
           <div class="panel-header">
@@ -182,12 +180,33 @@
           <div id="ringkasan-beasiswa" class="selection-summary" aria-live="polite"></div>
 
           <form id="pengajuan-form" class="submission-form" novalidate>
-            <div class="field-group">
-              <label for="select-beasiswa">Program Beasiswa Pilihan</label>
-              <select id="select-beasiswa" name="beasiswaId"></select>
+            <div class="form-fields-two">
+              <div class="field-group">
+                <label for="select-beasiswa">Program Beasiswa Pilihan</label>
+                <select id="select-beasiswa" name="beasiswaId"></select>
+              </div>
+
+              <div class="field-group">
+                <label for="input-penghasilan">
+                  Penghasilan Orang Tua / Bulan (Rp)
+                  <span class="optional-tag">(Opsional)</span>
+                </label>
+                <input
+                  id="input-penghasilan"
+                  name="penghasilanOrangTua"
+                  type="number"
+                  min="0"
+                  step="50000"
+                  placeholder="Contoh: 3500000 (kosongkan jika tidak diisi)"
+                />
+                <p class="field-hint">
+                  Data pendukung (SRS Jobsheet 11): boleh dikosongkan atau diisi 0 tanpa menghambat
+                  pengajuan umum, tidak boleh negatif.
+                </p>
+              </div>
             </div>
 
-            <div class="field-group">
+            <div class="field-group field-group--full">
               <div class="label-row">
                 <label for="input-alasan">Alasan Pengajuan Beasiswa</label>
                 <span id="alasan-counter" class="helper-meta tabular-nums">0 karakter</span>
@@ -203,25 +222,6 @@
               </p>
             </div>
 
-            <div class="field-group">
-              <label for="input-penghasilan">
-                Penghasilan Orang Tua / Bulan (Rp)
-                <span class="optional-tag">(Opsional)</span>
-              </label>
-              <input
-                id="input-penghasilan"
-                name="penghasilanOrangTua"
-                type="number"
-                min="0"
-                step="50000"
-                placeholder="Contoh: 3500000 (kosongkan jika tidak diisi)"
-              />
-              <p class="field-hint">
-                Data pendukung (SRS Jobsheet 11): boleh dikosongkan atau diisi 0 tanpa menghambat
-                pengajuan umum, tidak boleh negatif.
-              </p>
-            </div>
-
             <div class="checkbox-row">
               <input id="checkbox-data-lengkap" name="dataLengkap" type="checkbox" />
               <label for="checkbox-data-lengkap">
@@ -233,11 +233,11 @@
             <div id="feedback-box" class="feedback-box is-hidden" role="status" aria-live="polite"></div>
 
             <div class="form-actions">
-              <button type="submit" id="btn-submit-pengajuan" class="btn btn-primary">
-                Kirim Pengajuan Beasiswa
-              </button>
               <button type="button" id="btn-reset-form" class="btn btn-secondary">
                 Reset Form
+              </button>
+              <button type="submit" id="btn-submit-pengajuan" class="btn btn-primary">
+                Kirim Pengajuan Beasiswa
               </button>
             </div>
           </form>
