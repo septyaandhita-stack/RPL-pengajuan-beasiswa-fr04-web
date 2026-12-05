@@ -5,8 +5,9 @@
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
-    "lint": "node --check src/domain/Mahasiswa.js src/domain/Beasiswa.js src/domain/Pengajuan.js src/repository/InMemoryPengajuanRepository.js src/service/PengajuanService.js src/ui/app.js test/PengajuanService.test.js",
-    "test": "node --test test/PengajuanService.test.js",
+    "lint": "node --check src/domain/Mahasiswa.js && node --check src/domain/Beasiswa.js && node --check src/domain/Pengajuan.js && node --check src/repository/InMemoryPengajuanRepository.js && node --check src/service/PengajuanService.js && node --check src/ui/app.js && node --check test/DomainUnit.test.js && node --check test/PengajuanService.test.js && node --check test/Integration.test.js && node --check test/IpkBatasAtas.test.js",
+    "test": "node --test test/DomainUnit.test.js test/PengajuanService.test.js test/Integration.test.js test/IpkBatasAtas.test.js",
+    "test:coverage": "node --test --experimental-test-coverage test/DomainUnit.test.js test/PengajuanService.test.js test/Integration.test.js test/IpkBatasAtas.test.js",
     "build": "vite build",
     "preview": "vite preview",
     "clean": "rm -rf dist server.js"

@@ -69,6 +69,10 @@ export class PengajuanService {
       penghasilanTernormalisasi = nilaiPenghasilan;
     }
 
+    if (!Number.isFinite(ipk) || ipk < 0 || ipk > 4) {
+      throw new Error('Data pengajuan tidak valid: IPK mahasiswa harus berada pada rentang 0.00 sampai 4.00.');
+    }
+
     if (!beasiswa.dibuka) {
       throw new Error(`Pengajuan ditolak: Program beasiswa "${beasiswa.nama}" sedang ditutup.`);
     }
